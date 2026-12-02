@@ -38,6 +38,8 @@ This repository serves as a documentation repository of my homelab, including so
 | Gitea |   3000   |
 | Cockpit |   7777   |
 | KVM | 5901 |
+| Wazuh Manager | 5601 |
+| Llama.cpp | 7070 |
 
 Additionally Rclone creates a local backup copy of files stored in the cloud.
 
