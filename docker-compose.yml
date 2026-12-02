@@ -249,7 +249,36 @@ services:
         - ./navidrome/data:/data
         - /mnt/storage/onedrive/Música/Music:/music:ro
 
+    services:
+  llama-server:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    container_name: llama-server
+    volumes:
+      - ./models:/models
+    networks:
+      - ai
+    ports:
+      - "127.0.0.1:7070:8080"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
 
+    command:
+      - "-m"
+      - "/models/L3-8B-Stheno-v3.2-Q4_K_M.gguf"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8080"
+      - "-ngl"
+      - "24"
+      - "-c"
+      - "4096"
+      
 networks:
     gitea:
         external: true
@@ -264,5 +293,8 @@ networks:
         external: true
 
     adguard:
+        external: true
+        
+    ai:
         external: true
 
